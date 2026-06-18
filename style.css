@@ -1,0 +1,67 @@
+:root {
+  --bg: #1b1410;
+  --frame: #7a1410;
+  --gold: #f4c20d;
+  --cream: #f2e4c2;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background:
+    radial-gradient(circle at 50% 0%, #2a1f17 0%, var(--bg) 70%);
+  color: var(--cream);
+  font-family: "Press Start 2P", "VT323", Menlo, Consolas, monospace;
+  -webkit-font-smoothing: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  overflow: hidden;
+  touch-action: none;
+}
+
+#frame {
+  width: min(96vw, 168vh);
+  aspect-ratio: 16 / 9;
+  border: 4px solid var(--frame);
+  box-shadow:
+    0 0 0 2px var(--gold) inset,
+    0 10px 40px rgba(0, 0, 0, 0.6);
+  background: #000;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+canvas#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: crosshair;
+}
+
+#hint {
+  margin: 0;
+  max-width: min(96vw, 168vh);
+  text-align: center;
+  font-size: clamp(9px, 1.5vw, 13px);
+  line-height: 1.7;
+  letter-spacing: 0.3px;
+  color: #d8c8a0;
+  font-family: Menlo, Consolas, monospace;
+  text-shadow: 1px 1px 0 #000;
+}
+
+noscript {
+  color: var(--cream);
+  display: block;
+  padding: 40px;
+  text-align: center;
+  font-family: sans-serif;
+}
